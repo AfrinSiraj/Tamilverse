@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamilverse Registration</title>
+
+    <style>
+        /* Full-screen background image */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+            background-image: url('https://tse1.mm.bing.net/th?id=OIP.BPd1KljmjkInUO0PY8W0hgHaEo&pid=Api'); /* Background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Logo and Name at the Top */
+        .logo-container {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .logo-container img {
+            max-width: 180px; /* Adjust logo size */
+        }
+
+        .logo-container h1 {
+            font-size: 40px;
+            margin-top: 10px;
+            font-family: 'Georgia', serif; /* Font style for Tamilverse */
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Registration Box */
+        .register-box {
+            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background for the box */
+            padding: 40px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: left;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Heading for registration box */
+        .register-box h2 {
+            color: white;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Input fields */
+        .textbox {
+            margin: 15px 0;
+        }
+
+        .textbox input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Submit button */
+        .register-box input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50; /* Green color for button */
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .register-box input[type="submit"]:hover {
+            background-color: #45a049; /* Darker green on hover */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo and Name -->
+    <div class="logo-container">
+        <img src="ChatGPT Image Apr 8, 2025, 07_02_42 PM.png" alt="Tamilverse Logo"> <!-- Replace with actual logo path -->
+        <h1>Tamilverse</h1>
+    </div>
+
+    <!-- Registration Box -->
+    <div class="register-box">
+        <form onsubmit="return registerUser()">
+            <h2>Register</h2>
+            <div class="textbox">
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="textbox">
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <div class="textbox">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            </div>
+            <input type="submit" value="Register">
+        </form>
+    </div>
+
+    <script>
+        // A simple array to store users (in real applications, use a database)
+        const users = [
+            { username: "admin", password: "tamilverse123" },
+            { username: "user1", password: "password1" }
+        ];
+
+        function registerUser() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Check if the username already exists
+            const userExists = users.some(user => user.username === username);
+
+            if (userExists) {
+                alert("Username already exists. Please choose a different one.");
+                return false;
+            }
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert("Passwords do not match. Please try again.");
+                return false;
+            }
+
+            // Add the new user to the users array (in a real application, this would be saved to a database)
+            users.push({ username, password });
+
+            alert("Registration successful!");
+            window.location.href = "login.html"; // Redirect to login page after successful registration
+            return false; // Prevent form submission
+        }
+    </script>
+
+</body>
+</html>

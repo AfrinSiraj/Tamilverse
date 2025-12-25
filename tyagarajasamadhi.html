@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tyagaraja Samadhi | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb537POV8jYyEKtMeQDZHj8zYXIZEPiZKTrMkVwRyEQJ87gHaRcD3ZoiYadfSwL4Y7rLxcpGee1IJJ7k7XMeZgzBcV5d66TKTl6Rs5wty4-rH1VnkacxUuj4N4hJMbvr5DzIfGWsNgjHRZsLqhFZ6av8n0COUEg2ThjXRrAZljgkIiEdOTYmlF_q4UE366/s800/IMG_20240211_132657.jpg" alt="Tyagaraja Samadhi" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Tyagaraja Samadhi</h1>
+    <div id="desc-en">
+    <p>
+      Located in Thiruvaiyaru, near Thanjavur, Tyagaraja Samadhi is the memorial of Saint Tyagaraja, one of the greatest composers in Carnatic music. He composed thousands of devotional kritis, mostly in praise of Lord Rama.
+    </p>
+    <p>
+      Every year in January, the site hosts the **Tyagaraja Aradhana**, a grand musical tribute where musicians from all over the world gather to perform his compositions in unison.
+    </p>
+    <p>
+      The peaceful spot on the banks of the River Cauvery is visited by musicians, devotees, and tourists who come to pay respects to the soul of South Indian classical music.
+    </p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.8857243227283!2d79.59212807486025!3d10.958889757363543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a553e88eaa3e291%3A0x6504a850fbb25311!2sTyagaraja%20Samadhi!5e0!3m2!1sen!2sin!4v1712564227156!5m2!1sen!2sin"
+width="100%" height="300" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+
+  </div>
+  <script>
+    function readEnglish() {
+      const text = document.getElementById("desc-en").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+  
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+  
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+  
+    // Optional: auto-read on load
+    window.onload = () => {
+      setTimeout(() => {
+        readEnglish();
+      }, 500);
+    };
+  </script>
+  <script>
+    const images = ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb537POV8jYyEKtMeQDZHj8zYXIZEPiZKTrMkVwRyEQJ87gHaRcD3ZoiYadfSwL4Y7rLxcpGee1IJJ7k7XMeZgzBcV5d66TKTl6Rs5wty4-rH1VnkacxUuj4N4hJMbvr5DzIfGWsNgjHRZsLqhFZ6av8n0COUEg2ThjXRrAZljgkIiEdOTYmlF_q4UE366/s800/IMG_20240211_132657.jpg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3tsfPmRfgZtVLWovStt6J-kecL_cB0FaPYcxZnKGWWDVp-js3074JZamEJHXGWzZucXQb8Dn5OXXoOdoTqAvZZSso_BqdxYk6vQ1bWiBxDrKVi9gbt07nBnafOv8HvGdpvGl0fNZ9tsZvsufO6Uq1GNfDtoW9FHmsceR3j1i3wARlO1rWskdlrCYcXZEH/s800/IMG_20240211_132503.jpg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtGqHb2RzvD7Zp2n1CV2aD1jsOyAtlIffQtqaPj-mXjJqppyVCicN7l5jDZasKMg1MMhwuQUS1lmnWuvWcDHqM_EMosQpLlSFhfxLlg2ezRAdx4TKOAvn-jX773yb7rtCu7uaoh9eHMq80ulqHGJwWJTdFOteTF9jZ7p2jEu-7aBqI3XlKe8E_GCMuM86f/s800/IMG_20240211_132759.jpg"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+</body>
+</html>

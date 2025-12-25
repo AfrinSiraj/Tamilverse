@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tamilverse | Real-Time Heritage Discovery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3f0ea;
+      color: #2b2b2b;
+    }
+
+    header {
+      background: #6b4226;
+      color: #fff;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    nav {
+      background-color: #4e2d1b;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffd9a0;
+    }
+
+    .hero {
+      padding: 3rem 2rem;
+      text-align: center;
+      background-image: url('https://i.ytimg.com/vi/Lan2gg2nT9g/maxresdefault.jpg');
+      color: white;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-blend-mode: multiply;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2rem;
+      justify-content: center;
+      background-color: #fff;
+    }
+
+    .feature-card {
+      background: #f9f4f0;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .feature-card h3 {
+      color: #6b4226;
+      margin-bottom: 1rem;
+    }
+
+    #about, #contact {
+      padding: 2rem;
+      background-color: #f4efe9;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #2b2b2b;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+
+    .explore-btn {
+      margin-top: 1.5rem;
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #ffd9a0;
+      color: #6b4226;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .explore-btn:hover {
+      background: #ffcc7a;
+    }
+
+    #explore {
+      padding: 3rem 2rem;
+      background-color: #fff;
+    }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .site-card {
+      background: #f9f4f0;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .site-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .site-card h3 {
+      color: #6b4226;
+      margin: 0.8rem 0 0.3rem;
+    }
+
+    .site-card p {
+      font-size: 0.9rem;
+    }
+
+    .search-container {
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    #searchInput {
+      width: 80%;
+      max-width: 500px;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+   
+
+    
+    .hero {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 1s ease-in-out;
+}
+.slider-container {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.slider {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1rem;
+  scroll-snap-align: start;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  min-width: 250px;
+  scroll-snap-align: start;
+  background: #f9f4f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+}
+
+.slide img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.slide h4 {
+  margin: 0.5rem;
+  color: #6b4226;
+}
+
+
+
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="logo">
+      <img src="ChatGPT Image Apr 8, 2025, 07_02_42 PM.png" width="500" height="150" alt="tamilverse logo">
+      <p>Real-Time Heritage Discovery System for Tamil Nadu</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>Discover Tamil Nadu's Hidden Heritage</h2>
+    <p>Using AI, GPS, and AR, Tamilverse brings ancient wonders to your fingertips.</p>
+  </section>
+
+  <section id="featured-sites" style="background:#fff; padding: 2rem;">
+    <h2 style="text-align:center; color:#6b4226;">Featured Heritage Sites</h2>
+
+  <section class="features" id="features">
+    <div class="feature-card">
+      <h3>GPS-Based Exploration</h3>
+      <p>Automatically detect nearby heritage sites as you travel across Tamil Nadu.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Augmented Reality</h3>
+      <p>See ancient structures come to life through immersive AR experiences.</p>
+    </div>
+    <div class="feature-card">
+      <h3>AI-Powered Insights</h3>
+      <p>Understand the history, culture, and stories behind every monument using LLMs.</p>
+    </div>
+  </section>
+
+    
+    <br>
+    <h3>Some Heritage Sites of TamilNadu</h3>
+    <br>
+    <div class="slider-container">
+      <div class="slider">
+        <div class="slide">
+          <a href="brihadeeswarartemple.html">
+            <img src="http://3.bp.blogspot.com/-0yPQAutBOXw/VK1dxF7ZnNI/AAAAAAAAGGo/Ct1cAwnIaQ4/s1600/Thanjavur%2BBrihadeeswarar%2BTemple%2BView3.jpg" alt="Brihadeeswarar Temple" />
+            <h4>Brihadeeswarar Temple</h4>
+          </a>
+        </div>
+        <div class="slide">
+          <a href="meenakshiamman.html">
+            <img src="https://i.dailymail.co.uk/i/pix/2015/10/13/12/2D5E7A4800000578-0-image-a-17_1444736586856.jpg" alt="Meenakshi Amman Temple" />
+            <h4>Meenakshi Amman Temple</h4>
+          </a>
+        </div>
+        <div class="slide">
+          <a href="mahabalipuram.html">
+            <img src="https://www.tripsavvy.com/thmb/xr_UdfffyqgA0xH4NWaCfsHWUgk=/1989x1326/filters:fill(auto,1)/GettyImages-579760012-b78004a355354623924eda63842ac3a9.jpg" alt="Mahabalipuram Shore Temple" />
+            <h4>Mahabalipuram Shore Temple</h4>
+          </a>
+        </div>
+          <div class="slide">
+            <a href="vellorefort.html">
+              <img src="http://www.rangalayaroyal.in/images/vellore-sites/vellore-fort-big.jpg" alt="vellore fort" />
+              <h4>vellorefort</h4>
+            </a>
+            </div>
+            <div class="slide">
+              <a href="velankannichurch.html">
+                <img src="https://www.utsav.gov.in/public/uploads/event_cover_image/event_993/16623770952077497242.jpeg" alt="velankannichurch" />
+                <h4>velankannichurch</h4>
+              </a>
+              </div>
+              <div class="slide">
+                <a href="nagoredargah.html">
+                  <img src="https://4.bp.blogspot.com/-O8g3wtBZVyY/TahNo5AydGI/AAAAAAAABUI/gLdlvCjfaZU/s1600/Nagor1.jpg" alt="nagoredargah" />
+                  <h4>nagoredargah</h4>
+                </a>
+                </div>
+                <div class="slide">
+                  <a href="dolphinsnose.html">
+                    <img src="https://tourismtn.com/wp-content/uploads/2020/12/Vattakanal-Dolphin-Nose-Point-Kodaikanal.jpg" alt="dolphinsnose" />
+                    <h4>Dolphin nose</h4>
+                  </a>
+                  </div>
+              
+                  <div style="text-align:center;">
+                    <a href="explore.html" class="explore-btn">more.....</a>
+                  </div>
+        
+      </div>
+    </div>
+  </section>
+  
+  <section id="about">
+    <h2>About Tamilverse</h2>
+    <p>
+      Tamilverse is a smart heritage discovery platform built to preserve, promote, and explore the cultural richness of Tamil Nadu. Using AI, GPS, voice assistance, and AR, it helps users experience history interactively. Tamilverse isn’t just data—it tells stories, guides travelers, supports students, and empowers locals to reconnect with their roots. With location-aware features, voice control in Tamil/English, and a focus on inclusivity, it’s perfect for tourists, researchers, and anyone curious about Tamil heritage. Every feature is a tribute to the Tamil identity, blending technology with tradition to ensure our legacy lives on, proudly and powerfully, in the digital age.
+    </p>
+    <h4><p>"Payanam oru anubavam, Tamilverse athai unmaiyaaga seigirathu."</p></h4>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: hello@tamilverse.ai<br/>Instagram: @tamilverse</p>
+  </section>
+
+  <div style="text-align:center;">
+    <a href="explore.html" class="explore-btn">Explore Now</a>
+  </div>
+
+  <section id="explore">
+    <!-- site cards here -->
+  </section>
+
+  <footer>
+    &copy; 2025 Tamilverse. All rights reserved.
+  </footer>
+
+  <script>
+    const heroSection = document.querySelector('.hero');
+    const bgImages = [
+      'https://i.ytimg.com/vi/Lan2gg2nT9g/maxresdefault.jpg',
+      "https://i.pinimg.com/736x/d7/ee/5a/d7ee5a0fbdb866ed7529381240aaee0b.jpg",
+      'https://i.pinimg.com/736x/c6/a3/08/c6a3081f20df2d326933d1b7fc36e6ce.jpg',
+      "https://i.pinimg.com/736x/16/4e/ef/164eef74aeb7d8ca5b3a8bea5f7242a2.jpg",
+      "https://i.pinimg.com/736x/b0/19/1a/b0191a437f853a5de70acc8e962f3f0c.jpg"
+    ];
+  
+    let currentIndex = 0;
+  
+    function changeBackground() {
+      heroSection.style.backgroundImage = `url('${bgImages[currentIndex]}')`;
+      currentIndex = (currentIndex + 1) % bgImages.length;
+    }
+  
+    setInterval(changeBackground, 5000); // Change every 5 seconds
+    changeBackground(); // Initial call
+  </script>
+  
+  
+</body>
+</html>

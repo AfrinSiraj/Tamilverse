@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Dindigul Fort | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .voice-controls {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #read-button {
+      display: block;
+      margin: 1rem auto;
+      padding: 10px 20px;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    #read-button:hover {
+      background-color: #8c5b39;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://i.ytimg.com/vi/riSoZyFW_C4/maxresdefault.jpg" alt="Dindigul fort" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Dindigul Fort</h1>
+
+    <p id="desc-en">
+      Dindigul Fort, perched atop a hill, is a marvel of military architecture. Originally built by the Madurai Nayak king Muthu Krishnappa Nayak in the 17th century, it has seen several rulers including Hyder Ali, Tipu Sultan, and the British.
+      The fort played a crucial role in South Indian military history due to its strategic location. Its cannons, tunnels, and commanding views made it a stronghold that withstood many sieges.
+      Today, the fort is a protected monument, offering panoramic views of Dindigul city and the surrounding plains.
+    </p>
+
+    <p id="desc-ta" style="display:none;">
+      தின்துக்கல் கோட்டை என்பது ஒரு சிறந்த ராணுவக் கட்டிடக்கலைக்கான எடுத்துக்காட்டு. இது முதலில் மதுரை நாயக்க மன்னர் முத்து கிருஷ்ணப்ப நாயக்கனால் 17ஆம் நூற்றாண்டில் கட்டப்பட்டது. இந்தக் கோட்டையை ஹைதர் அலி, டிப்பூ சுல்தான் மற்றும் பிரிட்டிஷ் ஆட்சியாளர்கள் பயன்படுத்தினர்.
+      இதில் உள்ள கண்ணான்கள், சுரங்கங்கள் மற்றும் நகரத்தை சுற்றியுள்ள மேற்பார்வை புள்ளிகள் இந்த கோட்டையை ஒரு முக்கிய பாதுகாப்பு தளமாக மாற்றின.
+      இன்று, இது பாரம்பரிய நினைவுச்சின்னமாக அறிவிக்கப்பட்டுள்ளது மற்றும் தின்துக்கல் நகரத்தையும் அதன் சுற்றுப்புறங்களையும் பார்வையிடும் அரிய வாய்ப்பை வழங்குகிறது.
+    </p>
+
+    <div class="voice-controls">
+      <button id="read-button" onclick="readDescription()">🔊 Read Aloud</button>
+      <div class="toggle-switch">
+        <label for="lang-toggle">தமிழ்</label>
+        <input type="checkbox" id="lang-toggle" onchange="toggleLanguage()" />
+        <label for="lang-toggle">English</label>
+      </div>
+    </div>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.494101014486!2d77.96542857486286!3d10.365722992633624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c76fa4b617d3%3A0x3187f06c3c8d1de!2sDindigul%20Fort!5e0!3m2!1sen!2sin!4v1712562682609!5m2!1sen!2sin"
+      width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <script>
+    function readDescription() {
+      const isTamil = document.getElementById("lang-toggle").checked;
+      const text = isTamil
+        ? document.getElementById("desc-ta").innerText
+        : document.getElementById("desc-en").innerText;
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      // Set language for speech
+      utterance.lang = isTamil ? "ta-IN" : "en-US";
+      
+      // Get available voices and set the preferred language
+      const voices = speechSynthesis.getVoices();
+      const tamilVoice = voices.find(voice => voice.lang === "ta-IN");
+
+      if (tamilVoice && isTamil) {
+        utterance.voice = tamilVoice;
+      }
+
+      // Stop any previous speech and speak the new text
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleLanguage() {
+      const isTamil = document.getElementById("lang-toggle").checked;
+      document.getElementById("desc-en").style.display = isTamil ? "none" : "block";
+      document.getElementById("desc-ta").style.display = isTamil ? "block" : "none";
+    }
+
+    window.onload = () => {
+      toggleLanguage();
+      setTimeout(() => {
+        readDescription();
+      }, 1000);
+    };
+  </script>
+  <script>
+    const images = ["https://i.ytimg.com/vi/riSoZyFW_C4/maxresdefault.jpg", "https://www.gosahin.com/go/p/f/1546188055_dindigul-fort4.jpg", "https://media-cdn.tripadvisor.com/media/photo-s/16/a3/e3/79/photo1jpg.jpg"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+
+</body>
+</html>

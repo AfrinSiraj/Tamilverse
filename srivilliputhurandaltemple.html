@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Srivilliputhur Andal Temple | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://cultureandheritage.org/wp-content/uploads/2022/08/image-562.png" alt="Srivilliputhur Andal Temple " />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Srivilliputhur Andal Temple</h1>
+    <div id="desc-en">
+    <p>
+      The <strong>Srivilliputhur Andal Temple</strong>, located in Virudhunagar district, is dedicated to Goddess Andal, one of the twelve Alvars and a great devotee of Lord Vishnu.
+    </p>
+    <p>
+      The temple's majestic 192 ft tall gopuram is iconic and serves as the official symbol of the Government of Tamil Nadu. The temple architecture is exquisite and culturally significant.
+    </p>
+    <p>
+      It is considered one of the 108 Divya Desams and is deeply rooted in Vaishnavite traditions, drawing devotees and history enthusiasts alike.
+    </p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3934.99938195267!2d77.62960337582989!3d9.508782081292697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06dcb645d33d79%3A0xebc0427b730b5bbb!2sSrivilliputtur%20Arulmigu%20Andal%20Sametha%20Rangamannar%20Temple!5e0!3m2!1sen!2sin!4v1744642384229!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <script>
+    function readEnglish() {
+      const text = document.getElementById("desc-en").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+  
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+  
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+  
+    // Optional: auto-read on load
+    window.onload = () => {
+      setTimeout(() => {
+        readEnglish();
+      }, 500);
+    };
+  </script>
+  <script>
+    const images = ["https://cultureandheritage.org/wp-content/uploads/2022/08/image-562.png", "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/85/37/b7/temple-view-6.jpg?w=1200&h=1200&s=1", "https://i.redd.it/azz0ji0iyx471.jpg"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+</body>
+</html>

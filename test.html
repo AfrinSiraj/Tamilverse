@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice Assistant Test</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { padding: 10px 20px; font-size: 16px; }
+    .card { margin-top: 20px; border: 1px solid #ccc; padding: 20px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🎙️ Voice Assistant Demo</h1>
+  <button id="speakBtn">🎤 Speak</button>
+  <p id="voiceStatus">Status will appear here</p>
+
+  <div id="meenakshi" class="card">
+    <h2>Meenakshi Amman Temple</h2>
+    <p>This is the Meenakshi Amman Temple section.</p>
+  </div>
+
+  <script>
+    // ✅ Text-to-Speech Function
+    function speakText(text) {
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-IN";
+      synth.speak(utterance);
+    }
+
+    // ✅ Voice Recognition Setup
+    const speakBtn = document.getElementById("speakBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+
+    speakBtn.addEventListener("click", () => {
+      recognition.start();
+      voiceStatus.textContent = "🎙️ Listening...";
+      speakText("I'm listening...");
+    });
+
+    recognition.onresult = function (event) {
+      const transcript = event.results[0][0].transcript;
+      voiceStatus.textContent = `🔊 You said: "${transcript}"`;
+      speakText(`You said: ${transcript}`);
+
+      if (transcript.toLowerCase().includes("meenakshi")) {
+        speakText("Navigating to Meenakshi Amman Temple");
+        const meenakshiElement = document.getElementById("meenakshi");
+        if (meenakshiElement) {
+          meenakshiElement.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    };
+
+    recognition.onerror = function (event) {
+      voiceStatus.textContent = `❌ Error: ${event.error}`;
+      speakText("Sorry, I didn't catch that.");
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chettinad Mansions | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      color: #6b4226;
+    }
+    p {
+      line-height: 1.6;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://c8.alamy.com/comp/P4KXJM/chettinad-mansion-in-kanadukathan-chettiars-were-rich-19th-century-merchants-and-bankers-from-the-chettinad-region-tamil-nadu-india-P4KXJM.jpg" alt="Chettinad mansions" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Chettinad Mansions – Karaikudi</h1>
+    <div id="desc-en">
+    <p>
+      The Chettinad Mansions of Karaikudi represent a legacy of opulence and architectural elegance built by the wealthy Chettiar community.
+    </p>
+    <p>
+      These palatial homes feature intricate woodwork, Italian marble, Burma teak, and spacious courtyards, blending South Indian and European styles.
+    </p>
+    <p>
+      Chettinad is not just about architecture – it’s a cultural experience of cuisine, heritage, and history. A walk through these mansions takes you back to a time of grandeur and tradition.
+    </p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.076625570074!2d78.7787275758729!3d10.174427089940057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b006439d92ba107%3A0x95ec5cf2ae2d1aef!2sChettinadu%20Mansion%2C%20Kanadukathan!5e0!3m2!1sen!2sin!4v1744644402122!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <script>
+    function readEnglish() {
+      const text = document.getElementById("desc-en").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+  
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+  
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+  
+    // Optional: auto-read on load
+    window.onload = () => {
+      setTimeout(() => {
+        readEnglish();
+      }, 500);
+    };
+  </script>
+  <script>
+    const images = ["https://c8.alamy.com/comp/P4KXJM/chettinad-mansion-in-kanadukathan-chettiars-were-rich-19th-century-merchants-and-bankers-from-the-chettinad-region-tamil-nadu-india-P4KXJM.jpg", "https://static.ffx.io/images/$zoom_1%2C$multiply_1%2C$ratio_1.777778%2C$width_1969%2C$x_31%2C$y_93/t_crop_custom/c_scale%2Cw_620%2Cq_88%2Cf_auto/1aa9454dec1a86c2dd2a55ac567a979b590d401f", "https://revolvingcompass.com/wp/wp-content/uploads/2022/01/Karaikudi_15-768x545.jpg"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+
+</body>
+</html>

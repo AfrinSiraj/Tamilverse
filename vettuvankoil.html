@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vettuvan Koil | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://www.tajwithguide.com/blog/wp-content/uploads/Vettuvan_Koil-1170x427.jpg" alt="Vettuvan Koil" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Vettuvan Koil</h1>
+    <div id="desc-en">
+    <p>
+      Vettuvan Koil, located in Kalugumalai near Thoothukudi, is an unfinished rock-cut temple dating back to the 8th century Pandya period. It's carved out of a single granite hilltop and is famous for being sculpted **top-down**, similar to the Kailasa temple in Ellora.
+    </p>
+    <p>
+      Despite being incomplete, the temple showcases exquisite sculptures and is an architectural marvel. The finely carved Shiva temple sits in isolation, surrounded by other historic Jain beds and rock reliefs in the region.
+    </p>
+    <p>
+      The temple is a hidden treasure for history lovers, architects, and offbeat travelers who seek untold stories in stone.
+    </p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.194214701093!2d77.98596237486227!3d9.157040393743688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07246e472865ad%3A0x967d7d89a06114cb!2sVettuvan%20Koil!5e0!3m2!1sen!2sin!4v1712564293433!5m2!1sen!2sin"
+width="100%" height="300" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+
+  </div>
+  <script>
+    function readEnglish() {
+      const text = document.getElementById("desc-en").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+  
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+  
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+  
+    // Optional: auto-read on load
+    window.onload = () => {
+      setTimeout(() => {
+        readEnglish();
+      }, 500);
+    };
+  </script>
+  <script>
+    const images = ["https://www.tajwithguide.com/blog/wp-content/uploads/Vettuvan_Koil-1170x427.jpg", "https://1.bp.blogspot.com/-i-Csos7-heE/XSIT7mRGVGI/AAAAAAABbK4/ayzo_UR1qP4VRAlyXK7s7-V2jFB1AffyACKgBGAs/s1600/DSCN6598.JPG", "https://preview.redd.it/36oin4o5v1c81.jpg?width=640&crop=smart&auto=webp&s=920f53ca191c4840500eab3dc9e5b5594648ab7c"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+</body>
+</html>

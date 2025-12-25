@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <button onclick="startListening()">🎙️ Speak</button>
+    <p id="output">Waiting...</p>
+
+    <script>
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        document.getElementById('output').textContent = '❌ Speech Recognition not supported';
+      } else {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-US'; // Tamil-ku support limited
+
+        recognition.onstart = () => {
+          document.getElementById('output').textContent = '🎧 Listening...';
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById('output').textContent = '✅ You said: ' + transcript;
+        };
+
+        recognition.onerror = (event) => {
+          document.getElementById('output').textContent = '❌ Error: ' + event.error;
+        };
+
+        function startListening() {
+          recognition.start();
+        }
+      }
+    </script>
+  </body>
+</html>

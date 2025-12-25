@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fort St. George | Tamilverse</title>
+  <meta name="google" content="notranslate">
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #google_translate_element {
+      position: absolute;
+      top: 1rem;
+      right: 2rem;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <div id="google_translate_element"></div>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+
+  <div id="google_translate_element" style="position: fixed; top: 1rem; right: 1rem; z-index: 1000;"></div>
+
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://2.bp.blogspot.com/-nSWx1nysaWs/WDqINp2r7yI/AAAAAAAAACU/gw-9y9ISZqk02Cs-5T4GKEiULQt7EBJNQCLcB/s1600/Secretariat-inside-Fort-St-George-Chennai-source-keralalandscape.com_.jpg" alt="fort st George" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Fort St. George</h1>
+    <div id="desc-en">
+      <p>
+        Fort St. George, located in Chennai, was built in 1644 by the British East India Company and marks the beginning of British influence in India.
+      </p>
+      <p>
+        It houses the Tamil Nadu Legislative Assembly, Secretariat, and the St. Mary's Church — the oldest Anglican church in India.
+      </p>
+      <p>
+        The Fort Museum showcases an incredible collection of colonial-era weapons, documents, uniforms, and paintings, making it a must-visit for history buffs.
+      </p>
+    </div>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9081970170174!2d80.29162847489063!3d13.082303512428975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ccf19ab185%3A0x1908a4cd7719b78e!2sFort%20St.%20George!5e0!3m2!1sen!2sin!4v1712562246933!5m2!1sen!2sin"
+    width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <script>
+    function readEnglish() {
+      const text = document.getElementById("desc-en").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    window.onload = () => {
+      setTimeout(() => {
+        readEnglish();
+      }, 500);
+    };
+  </script>
+
+  <!-- Google Translate Script -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ta',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+<script>
+  const images = ["https://2.bp.blogspot.com/-nSWx1nysaWs/WDqINp2r7yI/AAAAAAAAACU/gw-9y9ISZqk02Cs-5T4GKEiULQt7EBJNQCLcB/s1600/Secretariat-inside-Fort-St-George-Chennai-source-keralalandscape.com_.jpg", "https://optimatravels.com/images/chennai-images/fort-st-george-chennai-head.jpg", "https://assets-news.housing.com/news/wp-content/uploads/2021/06/11185606/All-about-Fort-St-George-Chennai-The-first-English-fortress-in-India-FB-1200x700-compressed.jpg"]; // replace with your actual image filenames
+  let current = 0;
+
+  function showImage(index) {
+    document.getElementById("slider-image").src = images[index];
+  }
+
+  function nextImage() {
+    current = (current + 1) % images.length;
+    showImage(current);
+  }
+
+  function prevImage() {
+    current = (current - 1 + images.length) % images.length;
+    showImage(current);
+  }
+</script>
+
+</html>

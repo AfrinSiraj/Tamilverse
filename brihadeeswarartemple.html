@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Brihadeeswarar Temple | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    #read-button {
+      display: block;
+      margin: 1rem auto;
+      padding: 10px 20px;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    #read-button:hover {
+      background-color: #8c5b39;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="detail-container">
+    <button id="read-button" onclick="readDescription()">🔊 Read Again</button>
+    <div class="image-slider">
+      <img id="slider-image" src="https://www.gosahin.com/go/p/b/1517602141_brihadishvara1.jpg" alt="Brihadeeswarar temple" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Brihadeeswarar Temple</h1>
+
+    <!-- 🛠 Wrapped description in a div with id="description" -->
+    <div id="description">
+      <p>
+        The <strong>Brihadeeswarar Temple</strong>, located in Thanjavur, is a masterpiece of Chola architecture and a UNESCO World Heritage site. Built by Raja Raja Chola I in the 11th century, it stands as one of India’s largest temples.
+      </p>
+      <p>
+        The temple features a towering vimana (temple tower) over 200 feet tall, intricately carved sculptures, and is built entirely out of granite. It’s a tribute to ancient Tamil engineering and artistry.
+      </p>
+      <p>
+        Devoted to Lord Shiva, Brihadeeswarar Temple is not just a religious site, but a celebration of Tamil culture, architecture, and history that continues to awe visitors even today.
+      </p>
+    </div>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.6848197773775!2d79.13058043879617!3d10.782975382192282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baab89f48fe1221%3A0x1d23cb40e55d84d6!2sBrihadeeswara%20Temple!5e0!3m2!1sen!2sin!4v1744643050559!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+
+  <script>
+    function readDescription() {
+      const text = document.getElementById("description").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      window.speechSynthesis.cancel(); // stop any previous speech
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Auto read on load
+    window.onload = () => {
+      readDescription();
+    };
+  </script>
+  <script>
+    const images = ["https://www.gosahin.com/go/p/b/1517602141_brihadishvara1.jpg", "https://2.bp.blogspot.com/-RZzzzy7GbwU/VK1o31ophyI/AAAAAAAAGNI/YOESULG4iDE/s1600/Thanjavur%2BBrihadeeswarar%2BTemple%2BTower%2B2.jpg", "https://www.trawell.in/admin/images/upload/921956429Thanjavur_Brihadeeswarar_Temple_Main.jpg"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+
+</body>
+</html>

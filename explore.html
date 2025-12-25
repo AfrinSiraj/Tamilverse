@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Tamilverse Heritage Sites</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #fef9f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #6b4226;
+      color: #fff;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+    .site-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .site-card:hover {
+      transform: scale(1.03);
+    }
+    .site-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .site-card h3 {
+      margin: 0.8rem;
+      color: #6b4226;
+    }
+    .site-card p {
+      margin: 0 0.8rem 1rem;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      background-color: #6b4226;
+      color: white;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    .filter-buttons {
+  margin-top: 1rem;
+}
+
+.filter-buttons button {
+  margin: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: #6b4226;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.filter-buttons button:hover {
+  background-color: #a05c34;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #6b4226;
+  padding: 1rem 2rem;
+  color: white;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ffc107;
+}
+#voiceBtn {
+  padding: 10px 20px;
+  background-color: #6b4226;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#voiceBtn:hover {
+  background-color: #8c5a3a;
+}
+
+
+
+  </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Tamilverse</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          
+          
+        </ul>
+      </nav>
+      
+        <div class="navbar"> ... </div>
+        <a href="https://translate.google.com/" target="_blank">
+          <button style="padding: 10px 20px; background-color: #4285F4; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            🌐 Translate with Google
+          </button>
+        </a>
+     
+
+        
+      
+        <!-- Voice Assistant -->
+        
+
+        <h2>Voice Assistant</h2>
+        <button onclick="startListening()">🎤 Speak</button>
+        <p id="output">Say something like “open Brihadeeswarar temple”</p>
+        
+        
+        <script src="nearest.js"></script>
+        <div id="nearest-places"></div>
+
+
+        </body>
+      
+        <!-- Rest of your explore page content -->
+      
+
+<header>
+  <h1>Explore Heritage Sites of Tamil Nadu</h1>
+  
+  <div class="search-container">
+    <div class="search-container">
+      <input type="text" id="searchInput" onkeyup="searchSites()" placeholder="Search heritage sites...">
+    </div>
+    
+
+  <div class="filter-buttons">
+    <button onclick="filterSites('all')">All</button>
+    <button onclick="filterSites('temple')">Temples</button>
+    <button onclick="filterSites('fort')">Forts</button>
+    <button onclick="filterSites('nature')">Nature</button>
+    <button onclick="filterSites('museum')">Museums</button>
+    <button onclick="filterSites('church')">church</button>
+    <button onclick="filterSites('Palace')">Palace</button>
+    <button onclick="filterSites('hill/lake')">hill/lake</button>
+  </div>
+  
+  
+</header>
+
+<div id="nearest-places" class="heritage-grid"></div>
+
+
+<div class="site-grid">
+    <section id="explore">
+        <h2 style="text-align:center; margin-bottom: 1.5rem;">Explore Heritage Sites</h2>
+        <div class="site-grid">
+
+            <a href="ramanathaswamy.html">
+            <div class="site-card"  data-category="temple">
+                <img src="https://tse4.mm.bing.net/th?id=OIP.w7kCCeEwpG013xT5GkkxwAHaE6&pid=Api&P=0&h=180" alt="Ramanathaswamy Temple">
+                <h3>Ramanathaswamy Temple</h3>
+                <p>Rameswaram – One of the Char Dham pilgrimage sites, famous for its long corridor.</p>
+              </div>
+            </a>
+            <a href="vivekananda.html">
+              <div class="site-card" data-category="museum">
+                <img src="https://tse2.mm.bing.net/th?id=OIP.vvsbvt9F21ty_RYh2QpdywHaE8&pid=Api&P=0&h=180" alt="Vivekananda Rock Memorial">
+                <h3>Vivekananda Rock Memorial</h3>
+                <p>Kanyakumari – A spiritual monument at the confluence of three seas.</p>
+              </div>
+            </a>
+
+            <a href="fortst.george.html">
+              <div class="site-card" data-category="fort">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.Njx3615NHxFFiFpdlZmdAAHaDt&pid=Api&P=0&h=180" alt="Fort St. George">
+                <h3>Fort St. George</h3>
+                <p>Chennai – The first British fort in India, now a historical museum and Secretariat.</p>
+              </div>
+            </a>
+            <a href="kapaleeshwarartemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.hLe-q6XaUYIiPuJ_gVBjWgHaDt&pid=Api&P=0&h=180" alt="Kapaleeshwarar Temple">
+                <h3>Kapaleeshwarar Temple</h3>
+                <p>Chennai – A classic Dravidian-style temple dedicated to Lord Shiva in Mylapore.</p>
+              </div>
+            </a>
+            <a href="arunachaleswarartemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.LCsIKv2-hnbu-qOzDFkbXwHaEK&pid=Api&P=0&h=180" alt="Arunachaleswarar Temple">
+                <h3>Arunachaleswarar Temple</h3>
+                <p>Thiruvannamalai – A massive temple complex surrounding the sacred Arunachala hill.</p>
+              </div>
+            </a>
+            <a href="vellorefort.html">
+              <div class="site-card" data-category="fort">
+                <img src="https://tse4.mm.bing.net/th?id=OIP.oynLIkIIXP5Vgf6czFcakQHaCF&pid=Api&P=0&h=180" alt="Vellore Fort">
+                <h3>Vellore Fort</h3>
+                <p>Vellore – A historic fort with a temple, mosque, and church within its walls.</p>
+              </div>
+            </a>
+            <a href="pazhamudircholai.html">
+              
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.aRJdnohKoSwArR5_ApcmAQHaEH&pid=Api&P=0&h=180" alt="Pazhamudircholai">
+                <h3>Pazhamudircholai</h3>
+                <p>Madurai – One of the six abodes of Lord Murugan, set in a lush forested hill.</p>
+              </div>
+            </a>
+            <a href="sarangapanitemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://www.holidify.com/images/cmsuploads/compressed/Gopuras_in_Kumbakonam_-_India_20180412112427.JPG" alt="Sarangapani Temple">
+                <h3>Sarangapani Temple</h3>
+                <p>Kumbakonam – A grand Vaishnavite temple known for its towering gopuram.</p>
+              </div>
+            </a>
+            <a href="dindigulfort.html">
+              <div class="site-card" data-category="fort">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.BMGX9NXocMj9uWp-oJpmIgAAAA&pid=Api&P=0&h=180" alt="Dindigul Fort">
+                <h3>Dindigul Fort</h3>
+                <p>Dindigul – A hill fort used in battles of Tipu Sultan and Nayak kings.</p>
+              </div>
+            </a>
+            <a href="namakkalanjaneyartemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse2.mm.bing.net/th?id=OIP.iKqRqEiiFznL3VoLq05C5gHaEc&pid=Api&P=0&h=180" alt="Namakkal Anjaneyar Temple">
+                <h3>Namakkal Anjaneyar Temple</h3>
+                <p>Namakkal – A unique open-air temple with a towering 18-feet Hanuman statue.</p>
+              </div>
+            </a>
+            <a href="gingeefort.html">
+              <div class="site-card" data-category="fort">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.g3tSbRO_utcQeqCgaGeSPwHaEK&pid=Api&P=0&h=180" alt="Gingee Fort">
+                <h3>Gingee Fort</h3>
+                <p>Villupuram – Called the “Troy of the East,” a massive fort complex with panoramic views.</p>
+              </div>
+            </a>
+            <a href="kailasanathartemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse4.mm.bing.net/th?id=OIP.rpzeE6I_rL8bW4mfXYSq2AHaEK&pid=Api&P=0&h=180" alt="Kailasanathar Temple">
+                <h3>Kailasanathar Temple</h3>
+                <p>Kanchipuram – Oldest temple in the city, showcasing Pallava architecture in sandstone.</p>
+              </div>
+            </a>
+            <a href="tyagarajasamadhi.html">
+              <div class="site-card" data-category="museum">
+                <img src="https://tse1.mm.bing.net/th?id=OIP._j0XJliTjWbjdStkfO7iNgHaFl&pid=Api&P=0&h=180" alt="Tyagaraja Samadhi">
+                <h3>Tyagaraja Samadhi</h3>
+                <p>Thiruvaiyaru – Final resting place of the Carnatic saint and composer Tyagaraja.</p>
+              </div>
+            </a>
+            <a href="vettuvankoil.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://1.bp.blogspot.com/-5zoEPx__bYg/X-IbPe5CBkI/AAAAAAABi24/w_uDkXd8PxkbXY316kCN1y7Dv6YoRfX6gCPcBGAsYHg/s550/images%2B%25282%2529.jpeg" alt="Vettuvan Koil">
+                <h3>Vettuvan Koil</h3>
+                <p>Kazhugumalai – An unfinished rock-cut temple, often called “Ellora of the South.”</p>
+              </div>
+            </a>
+            <a href="masilamaninathartemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://1.bp.blogspot.com/-Xvy00qvLuIo/WJVpvnar-8I/AAAAAAAAyDQ/OWfMTdN4760j4t4RiUm7smCHg34gkz3bACEw/s1600/DSCF4344.jpg" alt="Masilamaninathar Temple">
+                <h3>Masilamaninathar Temple</h3>
+                <p>Tharangambadi – A seafront temple partly consumed by the Bay of Bengal.</p>
+              </div>
+            </a>
+            <a href="udayagiricaves.html">
+              <div class="site-card"  data-category="nature">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.7Wwc_vBcFsy8eFioN3N9yAHaFj&pid=Api&P=0&h=180" alt="Udayagiri Caves">
+                <h3>Udayagiri Caves</h3>
+                <p>Near Sankarankovil – Rock-cut Jain caves dating back to early Pandya times.</p>
+              </div>
+            </a>
+            <a href="amirthiforesttemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://images.prismic.io/indiahike/65d4a6d33a605798c18bf0e0_VelloreAmirthiForestTrek_TrekkingthroughTamarindtrees_Exploration_Akshaykevin_Indiahikes_January2024.jpg?auto=format,compress" alt="Amirthi Forest">
+                <h3>Amirthi Forest Temple</h3>
+                <p>Vellore – A scenic nature and spiritual spot hidden in forest hills.</p>
+              </div>
+            </a>
+            <a href="gandhimemorialmuseum.html">
+              <div class="site-card" data-category="museum">
+                <img src="https://www.tamilnadutourism.tn.gov.in/img/pages/medium-desktop/gandhi-memorial-museum-1656160460_be3f217fbbb79e131099.webp" alt="Gandhi Memorial Museum">
+                <h3>Gandhi Memorial Museum</h3>
+                <p>Madurai – Preserves the blood-stained cloth of Gandhiji and documents his legacy.</p>
+              </div>
+            </a>
+            <a href="kattubavamosque.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.hTUAYrLWNT3WYbBfO1CeJQHaED&pid=Api&P=0&h=180" alt="Kattubava Mosque">
+                <h3>Kattubava Mosque</h3>
+                <p>Pudukkottai – A revered Islamic shrine located in a remote scenic village.</p>
+              </div>
+              
+            </a>
+           <a href="chidambaramnatarajatemple.html">
+  <div class="site-card" data-category="temple">
+    <img src="https://tse4.mm.bing.net/th?id=OIP.mjzQHfRHQIlSF_dLyI8eTgHaFd&pid=Api&P=0&h=180" alt="Chidambaram Nataraja Temple" />
+    <h3>Chidambaram Nataraja Temple</h3>
+    <p>Ancient temple dedicated to Lord Shiva as the cosmic dancer, in Chidambaram.</p>
+  </div>
+</a>
+
+<a href="nagoredargah.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.NR1JuyuBUOD6G9CZBf_BIgHaFe&pid=Api&P=0&h=180" alt="Nagore Dargah">
+                <h3>Nagore Dargah</h3>
+                <p>Nagapattinam – A harmonious Islamic shrine visited by people of all faiths.</p>
+              </div>
+            </a>
+            <a href="vattakottaifort.html">
+              <div class="site-card" data-category="fort">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.pskCxQ6Q3xblPNWLdvBQRwHaDt&pid=Api&P=0&h=180" alt="Vattakottai Fort">
+                <h3>Vattakottai Fort</h3>
+                <p>Kanyakumari – A seaside circular fort built by the Travancore kings.</p>
+              </div>
+            </a>
+            <a href="viralimalaimurugantemple.html">
+              <div class="site-card"  data-category="temple">
+                <img src="https://tse2.mm.bing.net/th?id=OIP.dPFCC_ypsqQZ1x56J5lt5wHaE_&pid=Api&P=0&h=180" alt="Viralimalai Temple">
+                <h3>Viralimalai Murugan Temple</h3>
+                <p>Pudukkottai – A Murugan temple perched atop a scenic hill with peacock sanctuaries.</p>
+              </div>
+            </a>
+            <a href="keezhadi.html">
+              <div class="site-card"  data-category="nature">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.wIc1vPlN_WV9UT6FdU_ukAHaD4&pid=Api&P=0&h=180" alt="Keezhadi Site">
+                <h3>Keezhadi Excavation</h3>
+                <p>Sivaganga – Archeological site revealing the urban richness of Sangam-era Tamil life.</p>
+              </div>
+            </a>
+            <a href="meenakshiamman.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://wallpapercave.com/wp/wp7454058.jpg" alt="Meenakshi Amman Temple" />
+                <h3>Meenakshi Amman Temple</h3>
+                <p>One of the greatest temples of India, known for its gopurams and divine energy in Madurai.</p>
+              </div>
+            </a>
+            <a href="brihadeeswarartemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://www.gosahin.com/go/p/b/1517602141_brihadishvara1.jpg" alt="Brihadeeswarar Temple">
+                <h3>Brihadeeswarar Temple</h3>
+                <p>Thanjavur – A UNESCO World Heritage site, known for its majestic Chola architecture and massive Vimana tower.</p>
+              </div>
+            </a>
+            <a href="airavatesvara.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://thumbs.dreamstime.com/b/shri-airavatesvara-temple-hindu-located-dharasuram-kumbakonam-tamil-nadu-was-built-chola-emperor-rajaraja-261196170.jpg" alt="Airavatesvara Temple">
+                <h3>Airavatesvara Temple</h3>
+                <p>Darasuram – A masterpiece of Chola architecture, renowned for its detailed stone carvings and UNESCO heritage status.</p>
+              </div>
+            </a>
+            <a href="gangaikondacholapuram.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://thumbs.dreamstime.com/b/brihadisvara-temple-gangaikonda-cholapuram-tamil-nadu-brihadisvara-temple-gangaikonda-cholapuram-tamil-nadu-india-132657525.jpg" alt="Gangaikonda Cholapuram">
+                <h3>Gangaikonda Cholapuram</h3>
+                <p>A grand Chola-era temple built by Rajendra Chola I, known for its towering vimana and artistic beauty.</p>
+              </div>
+            </a>
+            <a href="kanchikailasanathar.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://www.holidify.com/images/cmsuploads/compressed/1024px-Kailasanathar_Temple._Kanchipuram,_TamilNadu_20171027144231.jpg" alt="Kanchi Kailasanathar Temple">
+                <h3>Kanchi Kailasanathar Temple</h3>
+                <p>Kanchipuram – One of the oldest structural temples in Tamil Nadu built by the Pallavas.</p>
+              </div>
+            </a>
+            <a href="ekambareswarartemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://www.indianmirror.com/temples/images/ekambareswara-top-img.jpg" alt="Ekambareswarar Temple">
+                <h3>Ekambareswarar Temple</h3>
+                <p>Kanchipuram – One of the five elemental temples of Shiva, dedicated to the earth element.</p>
+              </div>
+            </a>
+            <a href="srivilliputhurandaltemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://c8.alamy.com/comp/2CBE1TD/famous-sculptures-srivilliputhur-andal-temple-tamil-nadu-is-famed-for-its-dravidian-style-hindu-temples-a-land-of-cultural-and-religious-heritage-2CBE1TD.jpg" alt="Srivilliputhur Andal Temple">
+                <h3>Srivilliputhur Andal Temple</h3>
+                <p>Virudhunagar – Famous for its towering gopuram and Andal’s divine presence.</p>
+              </div>
+            </a>
+            <a href="thillaikaliammantemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="http://lightuptemples.com/wp-content/uploads/temple/profile_image/chidambaram-thillai-kali-amman-temple-cuddalore.jpg" alt="Thillai Kali Amman Temple">
+                <h3>Thillai Kali Amman Temple</h3>
+                <p>Chidambaram – A shrine of power and grace dedicated to the fierce goddess Kali.</p>
+              </div>
+            </a>
+            <a href="velankannichurch.html">
+              <div class="site-card" data-category="church">
+                <img src="https://images.pexels.com/photos/19073338/pexels-photo-19073338.jpeg?cs=srgb&dl=pexels-navin-dheera-144473182-19073338.jpg&fm=jpg" alt="Velankanni Church">
+                <h3>Velankanni Church</h3>
+                <p>Nagapattinam – Known as the 'Lourdes of the East', a sacred pilgrimage site for healing and peace.</p>
+              </div>
+            </a>
+            <a href="santhomebasilica.html">
+              <div class="site-card" data-category="church">
+                <img src="https://ymcamadras.org.in/webapp/wp-content/uploads/2023/01/san-thome-cathedral-basilica-1656084667_9b2a2d3f0eee98cb1bc7.jpg" alt="San Thome Basilica">
+                <h3>San Thome Basilica</h3>
+                <p>Chennai – Historic church built over the tomb of Apostle St. Thomas.</p>
+              </div>
+            </a>
+            <a href="kanyakumaridevitemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://2.bp.blogspot.com/-UnLxI-FiBz0/WxthgUrOzhI/AAAAAAAAbPs/TT1wZguGBKYsystbgtXCfhMb2M2fgU3rACLcBGAs/s1600/Kanyakumari-Kumari-Amman-Temple.jpg" alt="Kanyakumari Devi Temple">
+                <h3>Kanyakumari Devi Temple</h3>
+                <p>Kanyakumari – Sacred temple at India’s southern tip dedicated to Goddess Parvati.</p>
+              </div>
+            </a>
+            <a href="ambukeswarartemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://3.bp.blogspot.com/-2_I4G7EPs1s/UXyR2Ol4syI/AAAAAAAAF8Y/IiH7lFcJqog/s1600/Thiruvanaikaval_Jambukeswarar_Temple+(13).JPG" alt="Ambukeswarar Temple">
+                <h3>Ambukeswarar Temple</h3>
+                <p>Kumbakonam – A sacred Shiva temple with mythological and spiritual importance.</p>
+              </div>
+            </a>
+            <a href="pazhamudircholaimurugantemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://1.bp.blogspot.com/-I1BNRrPk2p4/VtBOL7EjdQI/AAAAAAAAbnc/rU0dHjX1Wf4/s1600/4691121742_016abb57f3_b.jpg" alt="Pazhamudircholai Murugan Temple">
+                <h3>Pazhamudircholai Murugan Temple</h3>
+                <p>Madurai – One of the six abodes of Murugan, surrounded by serene forest hills.</p>
+              </div>
+            </a>
+            <a href="palanimurugantemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://www.citybit.in/wp-content/uploads/2023/08/Palani-Murugan-Temple-1.jpg" alt="Palani Murugan Temple">
+                <h3>Palani Murugan Temple</h3>
+                <p>Palani – Famous for the Navapashanam idol and pilgrimage on the hill.</p>
+              </div>
+            </a>
+            <a href="thiruchendurmurugantemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://pbs.twimg.com/media/FFK6mlpUYAcO-KH.jpg:large" alt="Thiruchendur Murugan Temple">
+                <h3>Thiruchendur Murugan Temple</h3>
+                <p>Thoothukudi – A coastal abode of Lord Murugan known for the Surasamharam festival.</p>
+              </div>
+            </a>
+            <a href="adikumbeswarartemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.JdSXjzjB4Dvk8UZx7b4SmwHaEK&pid=Api&P=0&h=180" alt="Adi Kumbeswarar Temple">
+                <h3>Adi Kumbeswarar Temple</h3>
+                <p>Kumbakonam – Ancient Shiva temple associated with the sacred Mahamaham festival.</p>
+              </div>
+            </a>
+            <a href="sarangapani-temple.html">
+              <div class="site-card" data-category="temple">
+                <img src="http://www.sarangapanitemple.org/images/14.jpg" alt="Sarangapani Temple">
+                <h3>Sarangapani Temple</h3>
+                <p>Kumbakonam – A grand Vishnu temple known for its towering rajagopuram and divine legend.</p>
+              </div>
+            </a>
+            <a href="thanumalayantemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://www.holidify.com/images/cmsuploads/compressed/ThanumalayanTemple_20191030151402_20191030151422.jpg" alt="Thanumalayan Temple">
+                <h3>Thanumalayan Temple</h3>
+                <p>Suchindram – A rare temple honoring Brahma, Vishnu & Shiva together, known for its musical pillars.</p>
+              </div>
+            </a>
+            <a href="dhanushkodiruins.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/f1/d7/a9/church-of-dhanushkodi.jpg?w=1000&h=600&s=1" alt="Dhanushkodi Ruins">
+                <h3>Dhanushkodi Ruins</h3>
+                <p>Rameswaram – A ghost town by the sea with mythical and historical significance.</p>
+              </div>
+            </a>
+            <a href="thanjavurmarathaPalace.html">
+              <div class="site-card" data-category="Palace">
+                <img src="https://thanjavur.info/wp-content/uploads/2019/05/thanjavur-palace.jpg" alt="Thanjavur Maratha Palace">
+                <h3>Thanjavur Maratha Palace</h3>
+                <p>Thanjavur – A grand palace built by the Maratha rulers featuring a royal durbar, library, and museum.</p>
+              </div>
+            </a>
+            <a href="chettinadmansions.html">
+              <div class="site-card" data-category="Palace">
+                <img src="https://i.pinimg.com/originals/87/6d/f7/876df7220924668ab9ab45febff2d82b.jpg" alt="Chettinad Mansions">
+                <h3>Chettinad Mansions</h3>
+                <p>Karaikudi – Lavish palatial homes showcasing Chettiar wealth, heritage, and architecture.</p>
+              </div>
+            </a>
+            <a href="poompuhar.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://www.tourism-of-india.com/pictures/travel_guide/poompuhar-tour-850.jpeg" alt="Poompuhar Ancient Port City">
+                <h3>Poompuhar</h3>
+                <p>Ancient Chola port city on the Bay of Bengal, rich with Sangam history and submerged secrets.</p>
+              </div>
+            </a>
+            
+            <a href="sittanavasalcave.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://live.staticflickr.com/5672/30765365312_23eef1899d_b.jpg" alt="Sittanavasal Cave Paintings">
+                <h3>Sittanavasal Cave Paintings</h3>
+                <p>7th-century Jain rock-cut frescoes showcasing rare ancient Tamil artistry and spiritual heritage.</p>
+              </div>
+            </a>
+            <a href="mahabalipuram.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://cdn.audleytravel.com/4536/3240/79/208939-shore-temple-mahabalipuram-india.jpg" alt="Mahabalipuram">
+                <h3>Mahabalipuram</h3>
+                <p>Chengalpattu – Ancient Pallava port town known for rock-cut temples and UNESCO heritage monuments.</p>
+              </div>
+            </a>
+            <a href="thirumalainayakkarpalace.html">
+              <div class="site-card" data-category="palace">
+                <img src="https://revolvingcompass.com/wp/wp-content/uploads/2022/01/ThirumalaiNayakarPalace9.jpg?x99370" alt="Thirumalai Nayakkar Palace">
+                <h3>Thirumalai Nayakkar Palace</h3>
+                <p>Madurai – 17th-century royal palace known for its grand pillars and light show.</p>
+              </div>
+            </a>
+            <a href="pambanbridge.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://images.indianexpress.com/2025/04/pamban-bridge.jpg" alt="Pamban Bridge">
+                <h3>Pamban Bridge</h3>
+                <p>Rameswaram – India’s first sea bridge, a railway marvel with stunning ocean views.</p>
+              </div>
+            </a>
+            <a href="natarajatemple.html">
+              <div class="site-card" data-category="temple">
+                <img src="https://jothishi.com/wp-content/uploads/2020/09/Nataraja_Temple_Chidambaram_temple_tank.jpg" alt="Nataraja Temple">
+                <h3>Nataraja Temple</h3>
+                <p>Chidambaram – Celebrated for the cosmic dance of Lord Shiva and Chidambara Rahasya.</p>
+              </div>
+            </a>
+            <a href="ootygardens.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://housing.com/news/wp-content/uploads/2022/12/Government-Botanical-Gardens-Ooty-Timings-entry-fee-and-nearby-attractions.jpg" alt="Ooty Botanical Gardens">
+                <h3>Ooty Botanical Gardens</h3>
+                <p>Ooty – Sprawling gardens with exotic flora, seasonal flower shows, and serene beauty.</p>
+              </div>
+            </a>
+            <a href="nilgirimountainrailway.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://mysimplesojourn.com/wp-content/uploads/2017/11/Nilgiri-mountain-railway-A-UNESCO-heritage-site.jpg" alt="Nilgiri Mountain Railway">
+                <h3>Nilgiri Mountain Railway</h3>
+                <p>Nilgiris – UNESCO World Heritage railway offering scenic hill rides through the Blue Mountains.</p>
+              </div>
+            </a>
+            <a href="kodailake.html">
+              <div class="site-card" data-category="hill/lake">
+                <img src="http://www.transindiatravels.com/wp-content/uploads/kodai-lake-1.jpg
+                " alt="Kodai Lake">
+                <h3>Kodai Lake</h3>
+                <p>Kodaikanal – A scenic man-made lake surrounded by pine forests and hills, perfect for boating and relaxation.</p>
+              </div>
+            </a>
+            <a href="coakerswalk.html">
+              <div class="site-card" data-category="nature">
+                <img src="https://kodaikanaltourism.co.in/images/headers/coakers-walk-kodaikanal-timings-entry-fee-kodaikanal-tourism-header.jpg" alt="Coaker's Walk and Pillar Rocks">
+                <h3>Coaker's Walk & Pillar Rocks</h3>
+                <p>Kodaikanal – Scenic viewpoints with breathtaking valley views and iconic vertical rock formations.</p>
+              </div>
+            </a>
+            <a href="yercaudemeraldlake.html">
+              <div class="site-card" data-category="hill/lake">
+                <img src="https://thumbs.dreamstime.com/b/inviting-view-emerald-lake-surrounded-lush-green-trees-pleasant-sunny-morning-yercaud-104100412.jpg" alt="Yercaud Emerald Lake">
+                <h3>Yercaud – Emerald Lake</h3>
+                <p>Yercaud – Serene lake surrounded by gardens and hills, perfect for a quiet hill station retreat.</p>
+              </div>
+            </a>
+            <a href="ladysseat.html">
+              <div class="site-card" data-category="hill/lake">
+                <img src="https://media-cdn.tripadvisor.com/media/photo-s/13/22/db/91/ladies-seat-viewpoint.jpg" alt="Lady's Seat Yercaud">
+                <h3>Lady's Seat</h3>
+                <p>Yercaud – Scenic viewpoint with stunning valley and sunset views, a popular hill station attraction.</p>
+              </div>
+            </a>
+            <a href="dolphinsnose.html">
+              <div class="site-card" data-category="hill/lake">
+                <img src="https://ootytourism.co.in/images/headers/dolphins-nose-coonoor-entry-fee-timings-holidays-reviews-header.jpg" alt="Dolphin’s Nose Viewpoint">
+                <h3>Dolphin’s Nose</h3>
+                <p>Coonoor – A rock shaped like a dolphin's nose offering breathtaking views of Catherine Falls and the Nilgiris.</p>
+              </div>
+            </a>  
+            <script>
+              const output = document.getElementById("output");
+            
+              const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+              const recognition = new SpeechRecognition();
+            
+              recognition.onstart = () => {
+                output.textContent = "Listening...";
+              };
+            
+              recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                output.textContent = "You said: " + transcript;
+                handleCommand(transcript);
+              };
+            
+              function startListening() {
+                recognition.start();
+              }
+            
+              function handleCommand(command) {
+                let found = false;
+            
+                const sites = {
+                  
+                  "mahabalipuram": "mahabalipuram.html",
+                  "meenakshi amman temple": "meenakshiamman.html",   
+                  "ramanathaswamy temple": "ramanathaswamy.html", 
+                  "brihadeeswarar temple": "brihadeeswarartemple.html",   
+                  "san thome basilica" : "santhomebasilica.html",
+                  "gingee fort":"gingeefort.html",
+                  "gangaikonda cholapuram": "gangaikondacholapuram.html",
+                  "vivekananda rock memorial":"vivekananda.html",
+                  "fort st. george":"fortst.george.html",
+                  "kapaleeshwarar temple":"kapaleeshwarartemple.html",
+                  "vellore fort":"vellorefort.html",
+                  "arunachaleswarar temple":"arunachaleswarartemple.html",
+                  "pazhamudircholai":"pazhamudircholai.html",
+                  "dindigul fort":"dindigulfort.html",
+                  "sarangapani temple":"sarangapanitemple.html",
+                  "namakkal anjaneyar temple":"namakkalanjaneyartemple.html",
+                  "dolphin’s nose":"Dolphinsnose.html",
+                  "yercaud emerald lake":"yercaudemeraldlake.html",
+                  "tyagaraja samadhi":"tyagarajasamadhai.html",
+                  "vettuvan koil":"vattakottaifort.html",
+                  "masilamaninathar temple":"masilamaninathartemple.html",
+                  "amirthi forest temple":"amirthiforesttemple.html",
+                  "gandhi memorial museum":"gandhimemorialmuseum.html",
+                  "kattubava mosque":"kattubavamosque.html",
+                  "nataraja temple":"natarajatemple.html",
+                  "nagore dargah":"nagoredargah.html",
+                  "vattakottai fort": "Vattakottai Fort",
+                  "viralimalai murugan temple":"viralimalaimurugantemple.html",
+                  "keezhadi":"keezhadi.html",
+                  "airavatesvara temple": "airavatesvara.html",
+                  "kanchi kailasanathar temple":"kailasanathartemple.html",
+                  "ekambareswarar temple":"ekambareswarartemple.html",
+                  "srivilliputhur andal temple":"srivilliputhurandaltemple.html",
+                  "thillai kali amman temple":"thillaikaliammantemple.html",
+                  "velankanni church":"velankannichurch.html",
+                  "kanyakumari devi temple":"kanyakumaridevitemple.html",
+                  "ambukeswarar temple":"ambukeswarartemple.html",
+                  "palani murugan temple":"palanimurugantemple.html",
+                  "thiruchendur murugan temple":"thiruchendurmurugantemple.html",
+                  "adi kumbeswarar temple":"adikumbeswarartemple.html",
+                  "thanumalayan temple": "thanumalayantemple.html",
+                  "thanjavur maratha palace":"thanjavurmarathapalace.html",
+                  "lady's seat":"ladysseat.html",
+                  "coaker's walk & pillar rocks":"coakerwalk.html",
+                  "kodai lake":"kodailake.html",
+                  "nilgiri mountain railway":"nilgirimountainrailway.html",
+                  "ooty botanical gardens":"ootygardens.html",
+                  "pamban bridge":"pambanbridge.html",
+                  "thirumalai nayakkar palace":"thirumalainayakkarpalace.html",
+                  "sittanavasal cave paintings":"sittanavasalcave.html",
+                  "chettinad mansions – karaikudi":"chettinadmansions.html",
+                  "poompuhar ancient port city":"poompuhar.html",
+                  "thanjavur maratha palace":"thanjavurmarathapalace.html",
+
+
+
+                  // Add more site names and page filenames here
+                };
+            
+                for (let key in sites) {
+                  if (command.includes(key)) {
+                    speak("Opening " + key + " page");
+                    window.location.href = sites[key];
+                    found = true;
+                    break;
+                  }
+                }
+            
+                if (!found) {
+                  speak("Sorry, I couldn't find that site.");
+                }
+              }
+
+function speak(text) {
+  const synth = window.speechSynthesis;
+  const utterance = new SpeechSynthesisUtterance(text);
+  synth.speak(utterance);
+  }
+</script>
+                  
+  
+<script>
+    function searchSites() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.getElementsByClassName("site-card");
+  
+      for (let i = 0; i < cards.length; i++) {
+        const title = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+        if (title.includes(input)) {
+          cards[i].style.display = "block";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+  <script>
+    function searchSites() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.getElementsByClassName("site-card");
+  
+      for (let i = 0; i < cards.length; i++) {
+        const title = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+        if (title.includes(input)) {
+          cards[i].style.display = "block";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+  
+    function filterSites(category) {
+      const cards = document.getElementsByClassName("site-card");
+  
+      for (let i = 0; i < cards.length; i++) {
+        const cat = cards[i].getAttribute("data-category");
+        if (category === "all" || cat === category) {
+          cards[i].style.display = "block";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+  <script>
+    document.getElementById("translateBtn").addEventListener("click", function () {
+      const currentURL = window.location.href;
+      const translateURL = "https://translate.google.com/translate?sl=auto&tl=ta&u=" + encodeURIComponent(currentURL);
+      window.open(translateURL, "_blank");
+    });
+  </script>
+  <script>
+    const voiceBtn = document.getElementById('voiceBtn');
+    const voiceStatus = document.getElementById('voiceStatus');
+  
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+  
+    voiceBtn.onclick = () => {
+      recognition.start();
+      voiceStatus.textContent = "Listening...";
+    };
+  
+    recognition.onresult = (event) => {
+      const voiceInput = event.results[0][0].transcript.toLowerCase();
+      voiceStatus.textContent = `You said: "${voiceInput}"`;
+  
+      const sites = [
+        { name: "ramanathaswamy temple", link: "ramanathaswamy.html" },
+        { name: "meenakshi temple", link: "meenakshi.html" },
+        { name: "gingee fort", link: "gingeefort.html" },
+        { name: "fort st. george", link: "fortst.george.html" }
+        // Add more sites here
+      ];
+  
+      const match = sites.find(site => voiceInput.includes(site.name.toLowerCase()));
+  
+      if (match) {
+        speak(`Opening ${match.name}`);
+        window.location.href = match.link;
+      } else {
+        speak("Sorry, I couldn't find that site.");
+      }
+    };
+  
+    function speak(text) {
+      const synth = window.speechSynthesis;
+      const utter = new SpeechSynthesisUtterance(text);
+      synth.speak(utter);
+    }
+  </script>
+  
+ <br>
+ <br>
+ <br>
+
+ 
+  
+
+
+  
+
+
+</body>
+</html>

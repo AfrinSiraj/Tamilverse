@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamilverse Login</title>
+
+    <style>
+        /* Full-screen background image */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+            background-image: url('https://tse1.mm.bing.net/th?id=OIP.BPd1KljmjkInUO0PY8W0hgHaEo&pid=Api'); /* Background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Logo and Name at the Top */
+        .logo-container {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .logo-container img {
+            max-width: 180px; /* Adjust logo size */
+        }
+
+        .logo-container h1 {
+            font-size: 40px;
+            margin-top: 10px;
+            font-family: 'Georgia', serif; /* Font style for Tamilverse */
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Login Box */
+        .login-box {
+            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background for the box */
+            padding: 40px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: left;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Heading for login box */
+        .login-box h2 {
+            color: white;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Input fields */
+        .textbox {
+            margin: 15px 0;
+        }
+
+        .textbox input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Submit button */
+        .login-box input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50; /* Green color for button */
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .login-box input[type="submit"]:hover {
+            background-color: #45a049; /* Darker green on hover */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo and Name -->
+    <div class="logo-container">
+        <img src="ChatGPT Image Apr 8, 2025, 07_02_42 PM.png" alt="Tamilverse Logo"> <!-- Replace with actual logo path -->
+        <h1>Tamilverse</h1>
+    </div>
+
+    <!-- Login Box -->
+    <div class="login-box">
+        <form onsubmit="return validateLogin()">
+            <h2>Login</h2>
+            <div class="textbox">
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="textbox">
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <input type="submit" value="Login">
+        </form>
+    </div>
+
+    <script>
+        // Multiple login credentials (usernames and passwords)
+        const users = [
+            { username: "admin", password: "tamilverse123" },
+            { username: "afrin", password: "affu" },
+            { username: "harshini", password: "afffu" },
+            { username: "john", password: "affffu" }
+        ];
+
+        function validateLogin() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Check if the entered username and password match any in the users array
+            const user = users.find(user => user.username === username && user.password === password);
+
+            if (user) {
+                alert("Login successful!");
+                window.location.href = "index.html"; // Redirect to the home page or any other page after login
+                return false; // Prevent form submission
+            } else {
+                alert("Invalid username or password.");
+                return false; // Prevent form submission
+            }
+        }
+    </script>
+
+</body>
+</html>

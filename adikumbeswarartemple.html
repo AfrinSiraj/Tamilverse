@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <titleAdi Kumbeswarar Temple >| Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      color: #6b4226;
+    }
+    p {
+      line-height: 1.6;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://media.gettyimages.com/id/508040424/fr/photo/adi-kumbeswarar-temple.jpg?s=612x612&w=gi&k=20&c=0vdboqyRMS0I2--zGr6NebIkBke7DA0SA8Mnox2xy9A=" alt="Emerald Lake" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Adi Kumbeswarar Temple – Kumbakonam</h1>
+    <div id="desc-en">
+    <p>
+      The Adi Kumbeswarar Temple is one of the most revered Shiva temples in Tamil Nadu, located in the temple town of Kumbakonam. The temple is dedicated to Lord Shiva in the form of Kumbeswarar.
+    </p>
+    <p>
+      Believed to be built by the Cholas in the 7th century, the temple is closely associated with the origin myth of Kumbakonam, where Lord Shiva is said to have broken a divine pot (kumbha).
+    </p>
+    <p>
+      The temple is known for its majestic towers, intricate sculptures, and the Mahamaham festival that draws lakhs of pilgrims every 12 years.
+    </p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.065069807258!2d79.36924362588175!3d10.958457439201608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baacd001cae8ed9%3A0x293696917f225a50!2sSri%20Adi%20Kumbeswarar%20Temple!5e0!3m2!1sen!2sin!4v1744643457610!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  
+<script>
+  function readEnglish() {
+    const text = document.getElementById("desc-en").innerText;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-IN';
+
+    const voices = window.speechSynthesis.getVoices();
+    const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+    if (englishVoice) {
+      utterance.voice = englishVoice;
+    }
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Optional: auto-read on load
+  window.onload = () => {
+    setTimeout(() => {
+      readEnglish();
+    }, 500);
+  };
+</script>
+<script>
+  const images = ["https://media.gettyimages.com/id/508040424/fr/photo/adi-kumbeswarar-temple.jpg?s=612x612&w=gi&k=20&c=0vdboqyRMS0I2--zGr6NebIkBke7DA0SA8Mnox2xy9A=", "https://thumbs.dreamstime.com/b/adi-kumbeswarar-temple-kumbakonam-tamil-nadu-adi-kumbeswarar-temple-kumbakonam-tamil-nadu-india-132798292.jpg", "https://c8.alamy.com/comp/WEET47/india-tamil-nadu-kumbakonam-detail-of-the-gopuram-at-the-adi-kumbeswarar-temple-WEET47.jpg"]; // replace with your actual image filenames
+  let current = 0;
+
+  function showImage(index) {
+    document.getElementById("slider-image").src = images[index];
+  }
+
+  function nextImage() {
+    current = (current + 1) % images.length;
+    showImage(current);
+  }
+
+  function prevImage() {
+    current = (current - 1 + images.length) % images.length;
+    showImage(current);
+  }
+</script>
+
+
+</body>
+</html>

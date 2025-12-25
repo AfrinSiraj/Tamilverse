@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vivekananda Rock Memorial | Tamilverse</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #6b4226;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #ffc107;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .detail-container img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #6b4226;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+    
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .voice-controls button {
+      padding: 0.5rem 1rem;
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.image-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Tamilverse</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="voice-controls">
+    <button onclick="readEnglish()">🔊 Read English</button>
+  </div>
+
+
+  <div class="detail-container">
+    <div class="image-slider">
+      <img id="slider-image" src="https://thumbs.dreamstime.com/b/vivekananda-rock-memorial-kanyakumari-india-19417779.jpg" alt="Vivekananda Rock Memorial" />
+      <div class="slider-buttons">
+        <button onclick="prevImage()">⟨</button>
+        <button onclick="nextImage()">⟩</button>
+      </div>
+    </div>
+    
+    <h1>Vivekananda Rock Memorial</h1>
+    <select id="language-select" onchange="translateText()">
+      <option value="en">English</option>
+      <option value="ta">Tamil</option>
+    </select>
+    
+    <div id="desc-en">
+    <p>
+      The Vivekananda Rock Memorial is a beautiful monument built in 1970 in honor of Swami Vivekananda, located on a small island off the coast of Kanyakumari.
+    </p>
+    <p>
+      It marks the place where Swami Vivekananda meditated and attained enlightenment in 1892 before his journey to the West.
+    </p>
+    <p>
+      The memorial blends architectural styles from across India and offers a stunning view of the meeting point of the Arabian Sea, Bay of Bengal, and the Indian Ocean.
+    </p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.412029902043!2d77.20823647484664!3d8.078666993869248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0452b933b2c1af%3A0x39fc88f8c14762cf!2sVivekananda%20Rock%20Memorial!5e0!3m2!1sen!2sin!4v1712562173515!5m2!1sen!2sin"
+width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+
+  </div>
+  <script>
+    function readEnglish() {
+      const text = document.getElementById("desc-en").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+  
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+  
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+  
+    // Optional: auto-read on load
+    window.onload = () => {
+      setTimeout(() => {
+        readEnglish();
+      }, 500);
+    };
+  </script>
+  <script>
+    async function translateText() {
+      const targetLang = document.getElementById('language-select').value;
+      const textToTranslate = document.getElementById('desc').innerText;
+  
+      const response = await fetch(`https://translation.googleapis.com/language/translate/v2?key=YOUR_API_KEY`, {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          q: textToTranslate,
+          target: targetLang
+        }),
+      });
+  
+      const data = await response.json();
+      document.getElementById('desc').innerText = data.data.translations[0].translatedText;
+    }
+  </script>
+  <script>
+    const images = ["https://www.tripsavvy.com/thmb/aYA0yqT0BGM5_OHYTln_RA4QDzg=/960x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-685980588-5b05334d1d640400377ff8bf.jpg", "https://www.kanyakumarians.com/data/catalog/kanyakumari/vivekananda-rock.jpg", "https://imgcld.yatra.com/ytimages/image/upload/v1481614637/Kanyakumari_Vivekananda_Rock_Memorial.jpg"]; // replace with your actual image filenames
+    let current = 0;
+  
+    function showImage(index) {
+      document.getElementById("slider-image").src = images[index];
+    }
+  
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+  
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+  
+  
+</body>
+</html>
